@@ -61,16 +61,16 @@ python -m unittest discover -s tests -v
 
 ## GitHub 仓库
 
-目标远程地址：
+公开仓库：
 
 <https://github.com/gzh-sudo/house-price-linear-regression>
 
-本地 Git 已初始化并完成提交。首次上传前，需要先在 GitHub 创建同名空仓库，
-然后执行：
+本地 `main` 已关联并同步到 `origin/main`。后续修改可以直接提交并推送：
 
 ```powershell
-git remote set-url origin https://github.com/你的用户名/你的仓库名.git
-git push -u origin main
+git add .
+git commit -m "描述本次修改"
+git push
 ```
 
 ### 验证是否真的上传成功
