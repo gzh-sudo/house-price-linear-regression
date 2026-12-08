@@ -9,9 +9,9 @@ $browserJob = Start-Job -ScriptBlock {
 } -ArgumentList $serverUrl
 
 try {
-    Write-Host "正在启动房价线性回归实验台..."
-    Write-Host "浏览器地址：$serverUrl"
-    Write-Host "按 Ctrl+C 停止服务。"
+    Write-Host "Starting HouseFit..."
+    Write-Host "URL: $serverUrl"
+    Write-Host "Press Ctrl+C to stop the server."
     python app.py
 }
 finally {
