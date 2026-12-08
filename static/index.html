@@ -8,10 +8,18 @@
       content="用梯度下降实现一元线性回归，并交互观察房价拟合过程。"
     />
     <title>房价线性回归实验台</title>
-    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <div class="page-shell">
+      <div id="file-mode-notice" class="server-notice" hidden>
+        <div>
+          <strong>当前是直接打开 HTML 文件，训练数据接口尚未启动。</strong>
+          <span>请先在项目目录运行 <code>python app.py</code>，然后访问
+            <a href="http://127.0.0.1:8000">http://127.0.0.1:8000</a>。
+          </span>
+        </div>
+      </div>
       <header class="topbar">
         <div class="brand">
           <span class="brand-mark" aria-hidden="true">
@@ -225,6 +233,6 @@
     </div>
 
     <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-    <script src="/app.js"></script>
+    <script src="app.js"></script>
   </body>
 </html>

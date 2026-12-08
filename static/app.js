@@ -26,6 +26,7 @@ const elements = {
   imputationNote: document.querySelector("#imputation-note"),
   outlierLegend: document.querySelector("#outlier-legend"),
   toast: document.querySelector("#toast"),
+  fileModeNotice: document.querySelector("#file-mode-notice"),
 };
 
 const state = {
@@ -590,6 +591,14 @@ function handleAreaInput() {
 }
 
 async function bootstrap() {
+  if (window.location.protocol === "file:") {
+    elements.fileModeNotice.hidden = false;
+    elements.datasetStatus.textContent = "需要启动 Python 服务";
+    elements.scatter.innerHTML =
+      '<div class="chart-loading">请运行 python app.py 后从本地服务打开页面</div>';
+    return;
+  }
+
   try {
     const response = await fetch("/api/bootstrap", { headers: { Accept: "application/json" } });
     const payload = await response.json();

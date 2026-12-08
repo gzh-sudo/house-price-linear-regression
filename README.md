@@ -15,11 +15,22 @@
 
 ## 运行
 
+双击 `start.bat`，或在 PowerShell 中运行：
+
+```powershell
+.\start.ps1
+```
+
+脚本会启动 Python 服务并自动打开 <http://127.0.0.1:8000>。
+
+也可以手动运行：
+
 ```powershell
 python app.py
 ```
 
-浏览器打开 <http://127.0.0.1:8000>。
+不要直接双击 `static/index.html`。这个文件需要 `python app.py` 提供的训练与数据接口，
+使用 `file://` 方式打开时只能看到启动提示，无法运行完整应用。
 
 ```powershell
 python -m unittest discover -s tests -v
@@ -50,4 +61,30 @@ python -m unittest discover -s tests -v
 
 ## GitHub 仓库
 
+目标远程地址：
+
 <https://github.com/gzh-sudo/house-price-linear-regression>
+
+本地 Git 已初始化并完成提交。首次上传前，需要先在 GitHub 创建同名空仓库，
+然后执行：
+
+```powershell
+git remote set-url origin https://github.com/你的用户名/你的仓库名.git
+git push -u origin main
+```
+
+### 验证是否真的上传成功
+
+```powershell
+git rev-parse HEAD
+git fetch origin
+git rev-parse origin/main
+git rev-list --left-right --count origin/main...main
+```
+
+- 前两个 40 位提交哈希应完全相同。
+- 最后一条命令输出 `0  0`，表示本地 `main` 与远程 `origin/main` 完全同步。
+- 在 GitHub 网页打开仓库，进入 **Commits**，也应看到相同哈希和提交信息。
+
+注意：未登录时访问私有仓库也会返回 `404`。如果仓库设置为 Private，请登录 GitHub 后再核对
+**Commits** 页面，或使用有权限的 GitHub 账号执行 `git ls-remote origin`。

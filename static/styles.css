@@ -63,6 +63,34 @@ button {
   padding: 18px 24px 14px;
 }
 
+.server-notice {
+  margin-bottom: 14px;
+  padding: 11px 14px;
+  border: 1px solid #e5c26d;
+  border-radius: 6px;
+  color: #604711;
+  background: #fff8df;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.server-notice strong,
+.server-notice span {
+  display: block;
+}
+
+.server-notice code {
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(96, 71, 17, 0.08);
+  font-family: Consolas, "Courier New", monospace;
+}
+
+.server-notice a {
+  color: #7b5510;
+  font-weight: 650;
+}
+
 .topbar {
   display: flex;
   align-items: center;
